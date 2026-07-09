@@ -1,0 +1,19 @@
+import React, { type ReactNode } from 'react';
+
+export interface PageHeaderProps {
+  title: string;
+  description?: string;
+  children?: ReactNode;
+}
+
+export default function PageHeader({ title, description, children }: PageHeaderProps) {
+  return (
+    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+      <div>
+        <h1 className="text-xl font-semibold text-white tracking-tight">{title}</h1>
+        {description && <p className="text-sm text-[#888] mt-1">{description}</p>}
+      </div>
+      {children && <div className="flex items-center gap-2">{children}</div>}
+    </div>
+  );
+}
